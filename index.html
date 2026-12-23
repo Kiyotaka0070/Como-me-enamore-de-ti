@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo me enamoré de ti — GABI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --card-bg: rgba(255, 251, 253, 0.94);
+      --accent: #c84467;
+      --accent-dark: #8e2342;
+      --accent-soft: #ffd4e0;
+      --gold: #e7be6b;
+      --text-main: #2b181e;
+      --text-soft: #563a42;
+      --shadow-soft: 0 24px 56px -12px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 165, 200, 0.16);
+      --shadow-frame: 0 18px 36px -8px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(255, 175, 205, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(124, 58, 138, 0.34) 0%, transparent 52%),
+        radial-gradient(ellipse at 84% 14%, rgba(36, 98, 168, 0.32) 0%, transparent 50%),
+        radial-gradient(ellipse at 72% 82%, rgba(186, 62, 118, 0.28) 0%, transparent 52%),
+        linear-gradient(170deg, #060713 0%, #0d1026 48%, #150c24 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.85;
+    }
+
+    #spaceCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ab8, #ffe29f, #9ad4ff, #ff9ab8);
+      z-index: 100;
+      transition: width 0.15s ease-out;
+      box-shadow: 0 0 14px rgba(255, 180, 210, 0.7);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -36px;
+      color: #ffbcd0;
+      opacity: 0.45;
+      text-shadow: 0 0 10px rgba(255, 165, 200, 0.65);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-112vh) rotate(360deg) scale(1.18); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 58px 22px 135px;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 50px 28px 52px;
+      background: linear-gradient(160deg, rgba(255, 252, 254, 0.95), rgba(255, 238, 246, 0.92));
+      border: 2px solid rgba(255, 198, 218, 0.75);
+      outline: 3px double rgba(231, 190, 107, 0.55);
+      outline-offset: -10px;
+      border-radius: 36px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 52px;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 8.8vw, 6rem);
+      font-weight: 400;
+      line-height: 1.08;
+      background: linear-gradient(95deg, #c84467 0%, #e05e56 50%, #8c3d86 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 12px rgba(200, 68, 103, 0.16));
+    }
+
+    .penguin-box {
+      display: inline-block;
+      margin: 8px auto 16px;
+      padding: 12px 24px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #fff5f8, #fff8eb);
+      border: 2px dashed rgba(200, 68, 103, 0.45);
+      box-shadow: 0 10px 24px rgba(200, 68, 103, 0.14);
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2.9vw, 1.75rem);
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .music-widget {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 252, 254, 0.97);
+      border: 1.5px solid rgba(200, 68, 103, 0.4);
+      border-radius: 999px;
+      padding: 8px 15px 8px 8px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .music-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #e24766, var(--accent-dark));
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .music-btn:hover { transform: scale(1.08); }
+    .music-btn.playing { animation: pulseMusic 1.6s infinite; }
+
+    @keyframes pulseMusic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(226, 71, 102, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(226, 71, 102, 0); }
+    }
+
+    .music-info { display: flex; flex-direction: column; font-size: 0.8rem; line-height: 1.25; }
+    .music-info strong { color: var(--text-main); }
+    .music-info label { color: var(--accent-dark); cursor: pointer; text-decoration: underline; font-weight: 700; }
+
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 204, 222, 0.72);
+      outline: 3px solid rgba(231, 190, 107, 0.42);
+      outline-offset: -8px;
+      border-radius: 32px;
+      padding: 44px 38px;
+      margin-bottom: 52px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.visible { opacity: 1; transform: translateY(0); }
+
+    .card-sticker {
+      position: absolute;
+      top: -16px;
+      right: 26px;
+      background: #fff;
+      border: 2px solid #ffc9d8;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      transform: rotate(5deg);
+      user-select: none;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 136px;
+      height: 28px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 177, 196, 0.94),
+        rgba(255, 177, 196, 0.94) 8px,
+        rgba(255, 244, 228, 0.98) 8px,
+        rgba(255, 244, 228, 0.98) 16px
+      );
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .index-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.55rem;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+
+    .index-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: 'Quicksand', sans-serif; }
+
+    .index-list a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #fff6f9, #fffdf8);
+      border: 1.5px solid rgba(200, 68, 103, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .index-list a:hover {
+      transform: translateX(6px);
+      background: #fff;
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .index-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e24766, var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dual-polaroids {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      padding: 7px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #ff9ab5 0%, #f7d58b 48%, #f27c9c 100%);
+      box-shadow: var(--shadow-frame);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: zoom-in;
+      width: 100%;
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 18px;
+      width: 54px;
+      height: 17px;
+      border-radius: 4px;
+      background: rgba(255, 214, 226, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transform: rotate(-11deg);
+      box-shadow: 0 3px 8px rgba(147, 39, 70, 0.18);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .photo-frame::after {
+      content: "✦";
+      position: absolute;
+      bottom: -9px;
+      right: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff8fa, #ffe6ee);
+      color: var(--accent-dark);
+      border: 1.5px solid rgba(214, 159, 62, 0.72);
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(147, 39, 70, 0.2);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .photo-frame:hover {
+      z-index: 10;
+      transform: rotate(0deg) translateY(-4px) scale(1.02) !important;
+      box-shadow: 0 26px 48px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-frame-inner {
+      width: 100%;
+      background: linear-gradient(180deg, #fffcfd, #fff3f6);
+      border-radius: 20px;
+      padding: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 490px;
+      border-radius: 15px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .dual-polaroids .p1 { transform: rotate(-1.5deg); }
+    .dual-polaroids .p2 { transform: rotate(1.5deg); }
+
+    .chapter-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .chapter-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e24766, var(--accent-dark));
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 7px 18px rgba(200, 68, 103, 0.34);
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.5rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.06;
+    }
+
+    .note-quote {
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid rgba(214, 159, 62, 0.35);
+      border-right: 1px solid rgba(214, 159, 62, 0.35);
+      border-bottom: 1px solid rgba(214, 159, 62, 0.35);
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.24rem;
+      color: var(--accent-dark);
+      background: linear-gradient(90deg, rgba(255, 222, 232, 0.78), rgba(255, 250, 240, 0.72));
+      border-radius: 0 16px 16px 0;
+    }
+
+    .section-text {
+      color: var(--text-soft);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+      white-space: pre-line;
+      margin-bottom: 28px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 248, 250, 0.9), rgba(255, 252, 246, 0.94));
+      border: 1.5px dashed rgba(200, 68, 103, 0.3);
+    }
+
+    .accent-word {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.35em;
+    }
+
+    .shout-word {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.12em;
+      color: var(--accent-dark);
+    }
+
+    .photo-grid { display: grid; gap: 26px; margin-top: 16px; align-items: start; }
+    .photo-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .photo-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .photo-grid .photo-frame { transform: rotate(var(--rot, 0deg)); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    .gallery-grid .photo-frame { transform: rotate(var(--rot, -1.5deg)); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 19, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px;
+      z-index: 300;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(92vw, 900px);
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+      background: #fff;
+      padding: 8px;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+    }
+
+    /* ===== SOBRE 3D MEJORADO Y APERTURA EN 2 PASOS ===== */
+    .letter-section { text-align: center; padding: 54px 24px 86px; }
+
+    .envelope-stage {
+      perspective: 1600px;
+      margin: 46px auto 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(490px, 92vw);
+      height: 315px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:not(.open):hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fbe0e6, #ebb9c5);
+      border-radius: 18px;
+      border: 1.5px solid rgba(231, 190, 107, 0.65);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(255, 255, 255, 0.45);
+      z-index: 1;
+    }
+
+    .letter-paper {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      height: 278px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0 31px,
+          rgba(200, 68, 103, 0.06) 31px 32px
+        ),
+        linear-gradient(180deg, #fffdf9, #fff7fa);
+      border-radius: 14px;
+      padding: 28px 26px;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(52, 31, 36, 0.16);
+      border: 1.5px solid rgba(231, 190, 107, 0.65);
+      outline: 2px solid rgba(255, 204, 222, 0.6);
+      outline-offset: -7px;
+      transform: translateY(0) scale(0.96);
+      opacity: 0.96;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+        height 0.7s ease 0s,
+        box-shadow 0.6s ease 0s;
+      z-index: 2;
+      overflow-y: auto;
+    }
+
+    /* Paso 2: la carta sale del sobre */
+    .envelope-wrapper.open .letter-paper {
+      transform: translateY(-195px) scale(1.03);
+      height: 365px;
+      z-index: 8;
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 190, 214, 0.35);
+      transition:
+        transform 0.95s cubic-bezier(0.18, 0.95, 0.25, 1) 0.38s,
+        height 0.7s ease 0.42s,
+        box-shadow 0.6s ease 0.38s;
+    }
+
+    .letter-paper h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .letter-text {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 1.09rem;
+      color: var(--text-main);
+      line-height: 1.88;
+      white-space: pre-line;
+      min-height: 128px;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(200, 68, 103, 0.3);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      color: var(--accent-dark);
+      text-align: right;
+    }
+
+    /* Solapas laterales sombreadas para efecto 3D */
+    .envelope-left,
+    .envelope-right,
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .envelope-left {
+      background: linear-gradient(115deg, #f3c6d1, #e8adb9);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+      z-index: 3;
+    }
+
+    .envelope-right {
+      background: linear-gradient(245deg, #f5cad5, #e7a9b6);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      z-index: 3;
+    }
+
+    .envelope-bottom {
+      background: linear-gradient(0deg, #e79fb0, #f5cbd5);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 4;
+      filter: drop-shadow(0 -2px 6px rgba(142, 35, 66, 0.14));
+    }
+
+    /* Solapa superior con rotación 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #fbd2dc 0%, #eca7b8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.65s cubic-bezier(0.32, 0.08, 0.24, 1) 0.25s, z-index 0s 0.45s;
+      z-index: 5;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      filter: drop-shadow(0 6px 10px rgba(142, 35, 66, 0.2));
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+      transition: transform 0.6s cubic-bezier(0.32, 0.08, 0.24, 1) 0s, z-index 0s 0.28s;
+    }
+
+    /* Sello de lacre brillante */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ff7d96 0%, #c83355 52%, #7d1933 100%);
+      border: 2.5px solid rgba(255, 224, 166, 0.72);
+      color: #fff6f8;
+      font-size: 1.7rem;
+      display: grid;
+      place-items: center;
+      z-index: 6;
+      box-shadow:
+        0 10px 24px rgba(125, 25, 51, 0.62),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(70, 10, 26, 0.45);
+      transition: transform 0.35s ease, opacity 0.3s ease;
+    }
+
+    .envelope-wrapper:not(.open):hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      transform: translate(-50%, -50%) scale(0) rotate(-35deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-spacer { height: 24px; transition: height 0.85s ease; }
+    .envelope-stage.is-open + .envelope-spacer { height: 170px; }
+
+    .letter-tip {
+      margin-top: 20px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      font-size: 1.5rem;
+      animation: burstFly 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .index-grid, .photo-grid.cols-2, .photo-grid.cols-3, .gallery-grid { grid-template-columns: 1fr; }
+      .card { padding: 32px 18px; }
+      .music-widget { bottom: 14px; left: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="spaceCanvas"></canvas>
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="particles"></div>
+
+  <div class="lightbox" id="lightbox" title="Toca para cerrar">
+    <img id="lightboxImg" src="" alt="Vista ampliada" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <div class="music-widget">
+    <button class="music-btn" id="musicBtn" title="Reproducir / Pausar música">▶</button>
+    <div class="music-info">
+      <strong id="musicLabel">Nuestra canción</strong>
+      <label for="musicUpload">Cambiar .mp3</label>
+      <input type="file" id="musicUpload" accept="audio/*" hidden />
+    </div>
+    <audio id="bgAudio" src="musica/cancion.mp3" loop></audio>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Cómo me enamoré de ti</h1>
+      <div class="penguin-box">¿Sabías que cuando un pingüino encuentra pareja permanecen juntos toda la vida? ¿Quieres ser mi pingüino?</div>
+      <div class="hero-subtitle">Para mi novia hermosa, GABI &lt;3</div>
+    </header>
+
+    <!-- Índice -->
+    <section class="card visible" id="indice">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">🌌💕</div>
+      <div class="index-grid">
+        <div>
+          <h2 class="index-title">♡ Índice</h2>
+          <ul class="index-list">
+            <li><a href="#sec-1"><span class="index-num">1</span> Agradecimiento</a></li>
+            <li><a href="#sec-2"><span class="index-num">2</span> ¿Cómo te conocí?</a></li>
+            <li><a href="#sec-3"><span class="index-num">3</span> ¿Cómo me gustaste?</a></li>
+            <li><a href="#sec-4"><span class="index-num">4</span> Lo que siento por ti</a></li>
+            <li><a href="#sec-5"><span class="index-num">5</span> ¿Por qué tú?</a></li>
+            <li><a href="#sec-6"><span class="index-num">6</span> ¿Por qué te amo?</a></li>
+            <li><a href="#sec-7"><span class="index-num">7</span> Algunas fotitos de recuerdos &lt;3</a></li>
+          </ul>
+        </div>
+
+        <div class="dual-polaroids">
+          <div class="photo-frame p1">
+            <div class="photo-frame-inner">
+              <img id="img-indice-1" src="fotos/indice-1.jpg" alt="Tú y yo ♥" />
+            </div>
+          </div>
+
+          <div class="photo-frame p2">
+            <div class="photo-frame-inner">
+              <img id="img-indice-2" src="fotos/indice-2.jpg" alt="Nuestro inicio ✨" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Agradecimiento -->
+    <section class="card" id="sec-1">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">✨🌸</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">1</span>
+        <h2 class="section-title">Agradecimiento</h2>
+      </div>
+      <p class="note-quote">“Hola hola Pecosita, ¿cómo te encuentras? Quiero empezar agradeciendo por estar con este menso y baboso.”</p>
+      <p class="section-text">Agradecer a Dios, al universo, al cielo y a todos los que hicieron posible conocernos y hacer cruzar nuestros caminos.
+
+Gracias por hacerme sentir especial con los mensajes, tus audios, los reels de Instagram o los videos de TikTok; no sabes lo feliz y contento que me pongo cuando escucho o leo esos detalles, me conmueves cariño, gracias, gracias.
+
+También agradecer por pasar tiempo conmigo, por las risas que me sacas, por escucharme y por comprender cosas que ocultaba como ser sensible o sobrepensar las cosas. Siempre estaré agradecido por haber aparecido en mi vida, mi <span class="accent-word">Cachetoncita</span>.</p>
+    </section>
+
+    <!-- 2. ¿Cómo te conocí? -->
+    <section class="card" id="sec-2">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">🎮🌙</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">2</span>
+        <h2 class="section-title">¿Cómo te conocí?</h2>
+      </div>
+      <p class="note-quote">“Y cuando menos lo esperaba te encontre.”</p>
+      <p class="section-text">Todo comenzó cuando buscaba personitas con quienes jugar: publicaba en posts de Mobile Legends para ver si alguien estaba interesado en jugar y divertirse, hasta que una bella mujer me recomendó que no publique mi ID para que no me hackearan, consejo que agradeceré.
+
+Hasta que la misma bella mujer me habló y me dijo pa' jugar. Quién iba a pensar que ese mensaje sería el comienzo de una bonita historia de amor; no hay día que no agradezca que me hayas hablado, <span class="accent-word">GABICITA</span>, de querer jugar ML a querer casarnos y formar una familia. ¡Cómo <span class="shout-word">TE AMO</span>, Gabriela, <span class="shout-word">TE AMO, TE AMO</span>!</p>
+      <div class="photo-grid cols-3">
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-conoci-1" src="fotos/conoci-1.jpg" alt="Inicio 1" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1deg">
+          <div class="photo-frame-inner"><img id="img-conoci-2" src="fotos/conoci-2.jpg" alt="Inicio 2" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: -1deg">
+          <div class="photo-frame-inner"><img id="img-conoci-3" src="fotos/conoci-3.jpg" alt="Inicio 3" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ¿Cómo me gustaste? -->
+    <section class="card" id="sec-3">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">🌠💫</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">3</span>
+        <h2 class="section-title">¿Cómo me gustaste?</h2>
+      </div>
+      <p class="note-quote">“Eres esa oracion que hice cuando aun no sabia tu nombre.”</p>
+      <p class="section-text">Por dónde empezar: no pensaba tener una relación y tú no deseabas tampoco una relación ya que los hombres son una asquerosidad. Pero con el pasar del tiempo sentí algo especial por ti y cómo no hacerlo si fuiste quien me sacó de un pozo, quien hace felices mis días con elocuencia, que jugaba conmigo al ML a pesar de que te hago renegar, las noches de peli y por la forma que me tratabas; eras un ángel para mí. Me enamoraste, <span class="accent-word">GABICITA</span>, con tu forma de reír, lo hermosa que eres, por ser una mujer tan dulce con un gran corazón, la manera en cómo alegras mis días.
+
+Me gustas porque llegaste cuando no buscaba nada, me gusta tu sonrisa y risa cuando hago algo estúpido, o cuando tienes ojos solo para mí, cuando me llamas y hablamos o cuando estás conmigo; estar contigo me hace muy feliz.</p>
+      <div class="photo-grid cols-2">
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-gustaste-1" src="fotos/gustaste-1.jpg" alt="El clic ♥" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1.5deg">
+          <div class="photo-frame-inner"><img id="img-gustaste-2" src="fotos/gustaste-2.jpg" alt="Me encantaste ✨" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Lo que siento por ti -->
+    <section class="card" id="sec-4">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">🪐💞</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">4</span>
+        <h2 class="section-title">Lo que siento por ti</h2>
+      </div>
+      <p class="note-quote">“Te amo asi como eres, con todo lo bueno que no ves,con todo lo malo que dices tener.”</p>
+      <p class="section-text">Lo que siento por ti, cómo explicarlo con palabras, mmm... y más alguien como yo que no sabe muy bien expresarse, pero vamos a intentarlo. Desde el primer momento te consideré que eras bonita y simpaticona; me emociona saber que llegó un mensaje tuyo, una nota de voz, un reel o video enviado, que me etiquetes en cualquier video me hace tan feliz; imaginar tu hermosa sonrisa o tu agradable risa; cada acción o gesto tuyo me hace muy feliz, corazón.
+
+Estar a tu lado y que seas mi novia es un sueño, donde todo es perfecto, cada uno complementa al otro como si fuéramos la pieza que faltaba para que seamos felices. Tu amor y cariño le dio sentido a mi vida de querer hacerte feliz y que consigas todo lo que te propones, amorcito. Los momentos que compartimos, los recuerdos nuevos creados, las experiencias o lo que aprendemos de cada uno nos acerca más y mucho más. Quiero también que sepas que no dejaré de <span class="shout-word">AMARTE</span>, que mi amor por ti será eterno, mi <span class="accent-word">GABICITA</span>.</p>
+      <div class="photo-grid cols-2">
+        <div class="photo-frame" style="--rot: 1deg">
+          <div class="photo-frame-inner"><img id="img-siento-1" src="fotos/siento-1.jpg" alt="Calma ♥" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-siento-2" src="fotos/siento-2.jpg" alt="Ilusión ✨" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ¿Por qué tú? -->
+    <section class="card" id="sec-5">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">⭐🌟</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">5</span>
+        <h2 class="section-title">¿Por qué tú?</h2>
+      </div>
+      <p class="note-quote">“Ni el tiempo ni la distancia me va a prohibir que te ame con todo mi corazon.”</p>
+      <p class="section-text">Desde que te conocí entendí lo que es sentirse querido por lo que eres y no tener que aparentar ser otra persona; desde que somos novios entendí lo que es ser amado con sinceridad, lo que es amar de verdad. Quiero darte todo mi amor, <span class="accent-word">PECOSA</span>, e incluso más que eso.
+
+Porque me haces reír con tus dramas e ideas y me ayudas y das ánimo en momentos de decaídas que a veces tengo; porque eres única y especial, eres una mujer tan maravillosa y con un gran corazón que desea ayudar a los más necesitados. Me vuelve loco tu forma de ser, me encanta tu voz, tu risa, tus ojos, tus cachetitos, tus pecas, tu pancita, todo, todo, todo. Me gustas, <span class="accent-word">GABICITA</span>, y puedo decir con certeza que eres y siempre serás el amor de mi vida. Y sí, hay veces que me pregunto qué hice para tener la suerte de conocerte y que ahora soy el ser amado por ti.</p>
+      <div class="photo-grid cols-2">
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-tu-1" src="fotos/porque-tu-1.jpg" alt="Tu esencia" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1.5deg">
+          <div class="photo-frame-inner"><img id="img-tu-2" src="fotos/porque-tu-2.jpg" alt="Tu apoyo" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ¿Por qué te amo? -->
+    <section class="card" id="sec-6">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">✨❤️</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">6</span>
+        <h2 class="section-title">¿Por qué te amo?</h2>
+      </div>
+      <p class="note-quote">“Todo el mundo tiene un motivo pa sonreir y el mio eres tú.”</p>
+      <p class="section-text">Hay una historia que habrás escuchado sobre el hilo rojo: dicen que existe un hilo rojo invisible que conecta a las personas destinadas a encontrarse, sin importar el tiempo, el lugar o las circunstancias. ¿Será que por eso decidiste hablarme sabiendo que evitas hacer eso? ¿Será también porque decidí buscar en TikTok con quiénes jugar? ¿Será eso también porque nos encontramos y porque desde el primer instante sentimos esa conexión especial y encajamos tan bien? ¿Será en ese instante en que nos decían que la persona del otro lado era la destinada a estar contigo, la persona de tus sueños, la que iluminaría tu vida? Yo creo que sí.
+
+¡<span class="shout-word">TE AMO, TE AMO, TE AMO</span>! Y te lo diré todos los días para que no te olvides: <span class="shout-word">TE AMO</span>; <span class="shout-word">TE AMO</span> muchísimo y agradezco a todos por tenerte a mi lado. No sé cómo explicarlo con palabras cuánto <span class="shout-word">TE AMO</span>; si pudieras entrar en mi mente o en mis pensamientos entenderías cuán grande es el amor que siento por ti. Eres todo para mí, ¡<span class="shout-word">TE AMO, GABRIELA, TE AMO</span>! Estaré contigo en esta vida y en todas las que vengan porque eres <span class="accent-word">EL AMOR DE MI VIDA</span>.</p>
+      <div class="photo-grid cols-3">
+        <div class="photo-frame" style="--rot: 1deg">
+          <div class="photo-frame-inner"><img id="img-amo-1" src="fotos/te-amo-1.jpg" alt="Tu ternura" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-amo-2" src="fotos/te-amo-2.jpg" alt="Tus ocurrencias" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1.5deg">
+          <div class="photo-frame-inner"><img id="img-amo-3" src="fotos/te-amo-3.jpg" alt="Todo de ti ♥" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Algunas fotitos de recuerdos <3 -->
+    <section class="card" id="sec-7">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">📸🌌</div>
+      <div class="chapter-heading">
+        <span class="chapter-badge">7</span>
+        <h2 class="section-title">Algunas fotitos de recuerdos &lt;3</h2>
+      </div>
+      <p class="section-text">QUE HERMOSA QUE ERES POR DIOS, <strong>GABRIELA</strong> TE AMO MI PECOSITA .</p>
+
+      <div class="gallery-grid">
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-rec-1" src="fotos/recuerdo-1.jpg" alt="Recuerdo #1" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1.5deg">
+          <div class="photo-frame-inner"><img id="img-rec-2" src="fotos/recuerdo-2.jpg" alt="Recuerdo #2" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: -1deg">
+          <div class="photo-frame-inner"><img id="img-rec-3" src="fotos/recuerdo-3.jpg" alt="Recuerdo #3" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1.5deg">
+          <div class="photo-frame-inner"><img id="img-rec-4" src="fotos/recuerdo-4.jpg" alt="Recuerdo #4" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: -1.5deg">
+          <div class="photo-frame-inner"><img id="img-rec-5" src="fotos/recuerdo-5.jpg" alt="Recuerdo #5" /></div>
+        </div>
+        <div class="photo-frame" style="--rot: 1deg">
+          <div class="photo-frame-inner"><img id="img-rec-6" src="fotos/recuerdo-6.jpg" alt="Recuerdo #6" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta final animada 3D -->
+    <section class="card letter-section" id="carta-final">
+      <div class="washi-tape"></div>
+      <div class="card-sticker">💌✨</div>
+      <div class="chapter-heading" style="justify-content:center;">
+        <h2 class="section-title">Una cartita para ti</h2>
+      </div>
+
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-wrapper" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper">
+            <h3>Mi querida GABI,</h3>
+            <div class="letter-text" id="typewriterText"></div>
+            <div class="letter-sign">Con todo mi amor, Tonycito &lt;3</div>
+          </div>
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" title="Abrir carta">♥</div>
+        </div>
+      </div>
+      <div class="envelope-spacer"></div>
+      <p class="letter-tip" id="letterTip">Toca el sello de lacre para abrir tu carta</p>
+    </section>
+  </main>
+
+  <script>
+    /* Cielo espacial animado: estrellas, nebulosas y estrellas fugaces */
+    const spaceCanvas = document.getElementById('spaceCanvas');
+    const sCtx = spaceCanvas.getContext('2d');
+    let stars = [];
+    let shootingStars = [];
+
+    function resizeSpace() {
+      spaceCanvas.width = window.innerWidth;
+      spaceCanvas.height = window.innerHeight;
+      const count = Math.min(260, Math.floor((spaceCanvas.width * spaceCanvas.height) / 5200));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * spaceCanvas.width,
+        y: Math.random() * spaceCanvas.height,
+        r: Math.random() * 1.8 + 0.35,
+        alpha: Math.random() * 0.85 + 0.15,
+        twinkle: (Math.random() * 0.02 + 0.005) * (Math.random() < 0.5 ? -1 : 1),
+        tint: ['#ffffff', '#ffe6f0', '#d8ecff', '#fff0c2'][Math.floor(Math.random() * 4)]
+      }));
+    }
+
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * spaceCanvas.width * 0.85,
+        y: Math.random() * spaceCanvas.height * 0.4,
+        len: Math.random() * 120 + 80,
+        vx: Math.random() * 7 + 6,
+        vy: Math.random() * 3.5 + 2.5,
+        life: 1
+      });
+    }
+
+    function drawSpace() {
+      sCtx.clearRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+      const neb1 = sCtx.createRadialGradient(
+        spaceCanvas.width * 0.22, spaceCanvas.height * 0.25, 20,
+        spaceCanvas.width * 0.22, spaceCanvas.height * 0.25, spaceCanvas.width * 0.42
+      );
+      neb1.addColorStop(0, 'rgba(182, 74, 148, 0.14)');
+      neb1.addColorStop(1, 'rgba(182, 74, 148, 0)');
+      sCtx.fillStyle = neb1;
+      sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+      const neb2 = sCtx.createRadialGradient(
+        spaceCanvas.width * 0.8, spaceCanvas.height * 0.72, 20,
+        spaceCanvas.width * 0.8, spaceCanvas.height * 0.72, spaceCanvas.width * 0.45
+      );
+      neb2.addColorStop(0, 'rgba(64, 128, 214, 0.14)');
+      neb2.addColorStop(1, 'rgba(64, 128, 214, 0)');
+      sCtx.fillStyle = neb2;
+      sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+
+      for (const st of stars) {
+        st.alpha += st.twinkle;
+        if (st.alpha <= 0.12 || st.alpha >= 1) st.twinkle *= -1;
+        sCtx.save();
+        sCtx.globalAlpha = Math.max(0.1, Math.min(1, st.alpha));
+        sCtx.fillStyle = st.tint;
+        sCtx.shadowColor = st.tint;
+        sCtx.shadowBlur = st.r * 5;
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.restore();
+      }
+
+      if (Math.random() < 0.008 && shootingStars.length < 3) spawnShootingStar();
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const sh = shootingStars[i];
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.life -= 0.018;
+        if (sh.life <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const grad = sCtx.createLinearGradient(sh.x, sh.y, sh.x - sh.len, sh.y - sh.len * 0.45);
+        grad.addColorStop(0, `rgba(255, 250, 240, ${sh.life})`);
+        grad.addColorStop(1, 'rgba(255, 250, 240, 0)');
+        sCtx.strokeStyle = grad;
+        sCtx.lineWidth = 2;
+        sCtx.beginPath();
+        sCtx.moveTo(sh.x, sh.y);
+        sCtx.lineTo(sh.x - sh.len, sh.y - sh.len * 0.45);
+        sCtx.stroke();
+      }
+
+      requestAnimationFrame(drawSpace);
+    }
+
+    window.addEventListener('resize', resizeSpace);
+    resizeSpace();
+    drawSpace();
+
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.card').forEach((card) => observer.observe(card));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    document.querySelectorAll('.photo-frame').forEach((frame) => {
+      frame.addEventListener('click', () => {
+        const img = frame.querySelector('img');
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxCaption.textContent = img.alt || '';
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    const particlesContainer = document.getElementById('particles');
+    const heartChars = ['♥', '✦', '✧', '♡'];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('span');
+      el.className = 'floating-heart';
+      el.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (11 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (9 + Math.random() * 12) + 's';
+      el.style.animationDelay = (-Math.random() * 15) + 's';
+      particlesContainer.appendChild(el);
+    }
+
+    const audio = document.getElementById('bgAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicUpload = document.getElementById('musicUpload');
+    const musicLabel = document.getElementById('musicLabel');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        musicBtn.textContent = '▶';
+        musicBtn.classList.remove('playing');
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          musicBtn.textContent = '❚❚';
+          musicBtn.classList.add('playing');
+          isPlaying = true;
+        }).catch(() => alert('Coloca tu archivo en "musica/cancion.mp3" o usa "Cambiar .mp3".'));
+      }
+    });
+
+    musicUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      audio.src = URL.createObjectURL(file);
+      musicLabel.textContent = file.name.replace(/\.[^/.]+$/, '').slice(0, 18);
+      audio.play().then(() => {
+        musicBtn.textContent = '❚❚';
+        musicBtn.classList.add('playing');
+        isPlaying = true;
+      });
+    });
+
+    const envelope = document.getElementById('envelope');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const typewriterText = document.getElementById('typewriterText');
+    const letterTip = document.getElementById('letterTip');
+    const message = `Nunca olvides que aquí tienes a alguien a quien le importas, que TE AMA Y TE QUIERE muchísimo y que piensa que eres la mejor del mundo.`;
+
+    let openedOnce = false;
+    let typeTimer = null;
+
+    function launchHeartsBurst(x, y) {
+      const emojis = ['♥', '✨', '💗', '✧', '💕', '🐧'];
+      for (let i = 0; i < 36; i++) {
+        const b = document.createElement('span');
+        b.className = 'burst-heart';
+        b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        b.style.left = x + 'px';
+        b.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.4;
+        const dist = 120 + Math.random() * 230;
+        b.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        b.style.setProperty('--ty', (Math.sin(angle) * dist - 95) + 'px');
+        b.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+        b.style.color = '#ff8fb0';
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 1700);
+      }
+    }
+
+    function startTypewriter() {
+      typewriterText.textContent = '';
+      let i = 0;
+      clearInterval(typeTimer);
+      typeTimer = setInterval(() => {
+        if (i < message.length) { typewriterText.textContent += message.charAt(i); i++; }
+        else clearInterval(typeTimer);
+      }, 28);
+    }
+
+    envelope.addEventListener('click', () => {
+      const isOpen = envelope.classList.toggle('open');
+      envelopeStage.classList.toggle('is-open', isOpen);
+      if (isOpen) {
+        letterTip.textContent = 'Toca de nuevo para cerrar el sobre';
+        const rect = envelope.getBoundingClientRect();
+        launchHeartsBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!openedOnce) {
+          openedOnce = true;
+          setTimeout(startTypewriter, 760);
+        }
+      } else {
+        letterTip.textContent = 'Toca el sello de lacre para abrir tu carta';
+      }
+    });
+  </script>
+</body>
+</html>
